@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzma Ahmed — Full-Stack Developer · Agentic AI · Automation</title>
+<meta name="description" content="Uzma Ahmed is a Full-Stack Web Developer and Agentic AI developer building web products, autonomous agents, and intelligent automation workflows.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Uzma Ahmed — Full-Stack Developer · Agentic AI · Automation">
+<meta property="og:description" content="Three disciplines, one workflow. Web products, agentic systems, and intelligent automation, built by Uzma Ahmed.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#F6F3EA">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F6F3EA;
+    --bg-raised:#FBF9F3;
+    --ink:#15150F;
+    --ink-soft:#3A392F;
+    --muted:#726F63;
+    --line:#DDD8C9;
+    --line-strong:#C7C1AC;
+    --accent:#146356;
+    --accent-soft:#DCE7E2;
+    --accent-ink:#0E4A40;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --maxw:1280px;
+    --edge: clamp(20px, 5vw, 64px);
+    --radius: 3px;
+  }
+
+  [data-theme="dark"]{
+    --bg:#111310;
+    --bg-raised:#171913;
+    --ink:#F2EFE6;
+    --ink-soft:#D8D4C6;
+    --muted:#93907F;
+    --line:#2A2C24;
+    --line-strong:#3B3D31;
+    --accent:#4FBFA2;
+    --accent-soft:#1B2B25;
+    --accent-ink:#8DDCC5;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+
+  ::selection{ background:var(--accent); color:#F6F3EA; }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; background:none; border:none; cursor:pointer; color:inherit; }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding-left:var(--edge); padding-right:var(--edge); }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .eyebrow em{ color:var(--accent); font-style:normal; }
+
+  section{ position:relative; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.6,.2,1), transform .7s cubic-bezier(.2,.6,.2,1); }
+  .reveal.is-in{ opacity:1; transform:translateY(0); }
+
+  /* ================= NAV ================= */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px var(--edge);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(10px) saturate(1.2);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .4s ease;
+  }
+  .nav.scrolled{ border-bottom-color:var(--line); }
+  .nav-name{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:18px;
+    letter-spacing:.01em;
+  }
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .nav-links a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    position:relative;
+    padding:6px 2px;
+    transition:color .25s ease;
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a.active{ color:var(--ink); }
+  .nav-links a.active::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:0;
+    height:1px; background:var(--accent);
+  }
+  .nav-resume{
+    font-family:var(--mono) !important;
+    font-size:12px !important;
+    color:var(--ink) !important;
+    border:1px solid var(--line-strong);
+    padding:8px 14px !important;
+    border-radius:2px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .25s ease, background .25s ease, transform .2s ease;
+  }
+  .nav-resume:hover{ border-color:var(--accent); background:var(--accent-soft); transform:translateY(-1px); }
+  .nav-resume svg{ width:12px; height:12px; }
+  .nav-theme{
+    width:32px; height:32px; border:1px solid var(--line);
+    border-radius:50%; display:grid; place-items:center;
+    margin-left:6px; color:var(--muted);
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .nav-theme:hover{ border-color:var(--accent); color:var(--accent); }
+  .nav-burger{ display:none; width:32px; height:32px; position:relative; }
+  .nav-burger span{
+    position:absolute; left:6px; right:6px; height:1px; background:var(--ink);
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .nav-burger span:nth-child(1){ top:12px; }
+  .nav-burger span:nth-child(2){ top:19px; }
+  .nav-burger.open span:nth-child(1){ transform:translateY(3.5px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2){ transform:translateY(-3.5px) rotate(-45deg); }
+
+  .mobile-panel{
+    position:fixed; inset:0; z-index:99;
+    background:var(--bg);
+    display:flex; flex-direction:column; justify-content:center; gap:22px;
+    padding:0 var(--edge);
+    transform:translateY(-100%);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .mobile-panel.open{ transform:translateY(0); }
+  .mobile-panel a{
+    font-family:var(--serif); font-size:34px; font-weight:400;
+    border-bottom:1px solid var(--line); padding-bottom:14px;
+  }
+  .mobile-panel .nav-resume{ align-self:flex-start; margin-top:8px; }
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:140px; padding-bottom:80px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:64px; align-items:end;
+  }
+  .status-line{
+    display:flex; align-items:center; gap:10px; margin-bottom:34px;
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft);
+    animation:pulse-dot 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  .status-text{
+    font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--muted);
+  }
+  h1.headline{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(46px, 6.4vw, 92px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:14ch;
+  }
+  h1.headline .it{ font-style:italic; color:var(--accent); font-weight:400; }
+  .hero-sub{
+    margin-top:28px; font-size:18px; color:var(--ink-soft); max-width:46ch; line-height:1.7;
+  }
+  .hero-sub2{
+    margin-top:14px; font-size:15px; color:var(--muted); max-width:44ch; line-height:1.7;
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:.05em;
+    padding:15px 26px; border-radius:2px; display:inline-flex; align-items:center; gap:10px;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--bg); }
+  .btn-primary:hover{ background:var(--accent); transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--line-strong); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* hero diagram */
+  .flow{
+    font-family:var(--mono);
+    border:1px solid var(--line);
+    background:var(--bg-raised);
+    padding:26px 22px;
+    display:flex; flex-direction:column; gap:0;
+  }
+  .flow-node{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 4px;
+    font-size:12px; letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+  .flow-node .idx{ color:var(--muted); font-size:10px; width:16px; }
+  .flow-node.active{ color:var(--accent); }
+  .flow-node.active .idx{ color:var(--accent); }
+  .flow-rule{
+    height:26px; margin-left:19px; width:1px; background:var(--line-strong); position:relative;
+    overflow:hidden;
+  }
+  .flow-rule::after{
+    content:''; position:absolute; left:0; top:-100%; width:100%; height:60%;
+    background:linear-gradient(var(--accent), transparent);
+    animation:travel 3.2s linear infinite;
+  }
+  @keyframes travel{ 0%{ top:-60%; } 100%{ top:120%; } }
+  .flow-caption{
+    margin-top:18px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:10.5px; color:var(--muted); letter-spacing:.05em; line-height:1.7;
+  }
+
+  /* ================= SECTION HEADERS ================= */
+  .sec{ padding:130px 0; border-top:1px solid var(--line); }
+  .sec-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:70px; flex-wrap:wrap; }
+  .sec-title{
+    font-family:var(--serif); font-weight:400; font-size:clamp(32px, 4vw, 52px); letter-spacing:-.01em;
+    max-width:18ch;
+  }
+  .sec-title .it{ font-style:italic; color:var(--accent); }
+  .sec-note{ font-size:14px; color:var(--muted); max-width:34ch; text-align:right; line-height:1.6; }
+
+  /* ================= ABOUT ================= */
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; }
+  .about-portrait{
+    border:1px solid var(--line);
+    padding:14px;
+    background:var(--bg-raised);
+    margin-bottom:34px;
+    max-width:280px;
+  }
+  .about-portrait img{
+    width:100%; aspect-ratio:3/3.5; object-fit:cover;
+    filter:grayscale(28%) contrast(1.04);
+  }
+  .about-portrait-cap{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted);
+    padding-top:10px; text-transform:uppercase;
+  }
+  .about-portrait-cap .dot{ width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  .about-statement{
+    font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,38px);
+    line-height:1.28; letter-spacing:-.005em;
+  }
+  .about-statement .it{ font-style:italic; color:var(--accent); }
+  .about-body p{ font-size:16px; color:var(--ink-soft); margin-bottom:18px; line-height:1.8; }
+  .meta-list{ margin-top:34px; display:flex; flex-direction:column; gap:10px; }
+  .meta-item{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted);
+    display:flex; gap:10px;
+  }
+  .meta-item span{ color:var(--ink); }
+
+  /* ================= DISCIPLINES ================= */
+  .disciplines{ display:flex; flex-direction:column; }
+  .discipline{
+    border-top:1px solid var(--line);
+    padding:48px 0;
+    display:grid; grid-template-columns:100px 1.3fr 1fr; gap:32px;
+    align-items:start;
+    transition:background .3s ease;
+  }
+  .discipline:last-child{ border-bottom:1px solid var(--line); }
+  .discipline:hover{ background:var(--bg-raised); }
+  .discipline-num{ font-family:var(--mono); font-size:13px; color:var(--muted); padding-top:6px; }
+  .discipline-title{ font-family:var(--serif); font-size:clamp(24px,2.6vw,32px); font-weight:400; margin-bottom:14px; }
+  .discipline-desc{ color:var(--ink-soft); font-size:15px; line-height:1.75; max-width:52ch; }
+  .discipline-tech{ display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; }
+  .tech-tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; color:var(--muted);
+    border:1px solid var(--line); padding:5px 10px; border-radius:2px;
+  }
+
+  /* ================= WORK ================= */
+  .project{
+    border-top:1px solid var(--line);
+    padding:72px 0;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .project:last-child{ border-bottom:1px solid var(--line); }
+  .project.rev .project-visual{ order:2; }
+  .project.rev .project-info{ order:1; }
+  .project-visual{
+    aspect-ratio:4/3; border:1px solid var(--line); background:var(--bg-raised);
+    overflow:hidden; position:relative;
+  }
+  .project-visual .mock-bar{ height:34px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 14px; }
+  .mock-dot{ width:7px; height:7px; border-radius:50%; background:var(--line-strong); }
+  .mock-body{ padding:22px; display:flex; flex-direction:column; gap:12px; }
+  .mock-row{ height:10px; background:var(--line); border-radius:1px; }
+  .mock-row.w60{ width:60%; }
+  .mock-row.w40{ width:40%; }
+  .mock-row.w80{ width:80%; }
+  .mock-block{ height:70px; border:1px solid var(--line); margin-top:8px; display:flex; align-items:center; justify-content:center; }
+  .mock-block .pill{ font-family:var(--mono); font-size:10px; color:var(--accent); letter-spacing:.06em; }
+  .mock-grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .mock-grid2 div{ height:52px; border:1px solid var(--line); }
+
+  .project-category{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase; margin-bottom:14px; }
+  .project-name{ font-family:var(--serif); font-size:clamp(26px,3vw,38px); font-weight:400; margin-bottom:20px; }
+  .project-field{ margin-bottom:16px; }
+  .project-field .label{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:6px; }
+  .project-field .val{ font-size:14.5px; color:var(--ink-soft); line-height:1.7; }
+  .project-tech{ display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; }
+  .project-links{ display:flex; gap:20px; }
+  .project-links a{
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+    border-bottom:1px solid var(--line-strong); padding-bottom:3px;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  .project-links a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* more projects grid */
+  .more-projects{ margin-top:10px; }
+  .more-projects-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0; padding:36px 0 20px; }
+  .more-projects-title{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .more-projects-link{ font-family:var(--mono); font-size:11.5px; border-bottom:1px solid var(--line-strong); padding-bottom:2px; transition:color .2s ease, border-color .2s ease; }
+  .more-projects-link:hover{ color:var(--accent); border-color:var(--accent); }
+  .mp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .mp-card{ background:var(--bg); padding:30px 26px; display:flex; flex-direction:column; min-height:230px; }
+  .mp-cat{ font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .mp-name{ font-family:var(--serif); font-size:18px; margin-bottom:10px; line-height:1.25; }
+  .mp-desc{ font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:18px; flex:1; }
+  .mp-tech{ font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:.02em; margin-bottom:16px; }
+  .mp-links{ display:flex; gap:16px; }
+  .mp-links a{ font-family:var(--mono); font-size:11px; border-bottom:1px solid var(--line-strong); padding-bottom:2px; transition:color .2s ease, border-color .2s ease; }
+  .mp-links a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ================= AI LAB ================= */
+  .lab{ background:var(--ink); color:var(--bg); margin:0 calc(var(--edge) * -1); padding:130px var(--edge); }
+  [data-theme="dark"] .lab{ background:var(--bg-raised); }
+  .lab .wrap{ padding:0; max-width:calc(var(--maxw) - (var(--edge) * 2)); }
+  .lab .eyebrow{ color:#948F7C; }
+  .lab .sec-title{ color:var(--bg); }
+  .lab .sec-note{ color:#A9A493; }
+  [data-theme="dark"] .lab .sec-title,
+  [data-theme="dark"] .lab .eyebrow,
+  [data-theme="dark"] .lab .sec-note{ color: var(--ink); }
+  [data-theme="dark"] .lab .sec-note{ color: var(--muted); }
+
+  .lab-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#2B2C25; border:1px solid #2B2C25; }
+  [data-theme="dark"] .lab-grid{ background:var(--line); border-color:var(--line); }
+  .lab-card{ background:#181A15; padding:34px 28px; display:flex; flex-direction:column; min-height:280px; }
+  [data-theme="dark"] .lab-card{ background:var(--bg); }
+  .lab-card-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; }
+  .lab-status{
+    font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); border:1px solid #3A3C31; padding:4px 8px;
+  }
+  [data-theme="dark"] .lab-status{ border-color:var(--line); }
+  .lab-card-name{ font-family:var(--serif); font-size:21px; color:var(--bg); margin-bottom:10px; }
+  [data-theme="dark"] .lab-card-name{ color:var(--ink); }
+  .lab-card-desc{ font-size:13.5px; color:#B7B2A0; line-height:1.7; margin-bottom:22px; flex:1; }
+  [data-theme="dark"] .lab-card-desc{ color:var(--muted); }
+  .lab-diagram{
+    font-family:var(--mono); font-size:10px; color:#8C8873; letter-spacing:.03em;
+    border-top:1px solid #2B2C25; padding-top:14px; line-height:1.9;
+  }
+  [data-theme="dark"] .lab-diagram{ border-color:var(--line); color:var(--muted); }
+  .lab-diagram .a{ color:var(--accent); }
+
+  /* ================= JOURNEY ================= */
+  .journey-spine{ position:relative; padding-left:34px; }
+  .journey-spine::before{
+    content:''; position:absolute; left:5px; top:8px; bottom:8px; width:1px; background:var(--line-strong);
+  }
+  .journey-item{ position:relative; padding-bottom:56px; }
+  .journey-item:last-child{ padding-bottom:0; }
+  .journey-item::before{
+    content:''; position:absolute; left:-34px; top:6px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:1px solid var(--accent);
+  }
+  .journey-top{ display:flex; align-items:baseline; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
+  .journey-title{ font-family:var(--serif); font-size:24px; font-weight:400; }
+  .journey-stage{
+    font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--accent); text-transform:uppercase;
+  }
+  .journey-stage span{ color:var(--muted); margin:0 6px; }
+  .journey-desc{ color:var(--ink-soft); font-size:14.5px; max-width:60ch; line-height:1.75; }
+
+  /* ================= ASSIGNMENTS ================= */
+  .assign{ border-top:1px solid var(--line); }
+  .assign:last-child{ border-bottom:1px solid var(--line); }
+  .assign-head{
+    display:grid; grid-template-columns:70px 1fr auto; gap:24px; align-items:center;
+    padding:26px 0; cursor:pointer;
+  }
+  .assign-num{ font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .assign-concept{ font-family:var(--serif); font-size:20px; font-weight:400; }
+  .assign-toggle{
+    width:26px; height:26px; border:1px solid var(--line-strong); border-radius:50%;
+    display:grid; place-items:center; font-size:14px; color:var(--muted); transition:transform .3s ease, border-color .3s ease;
+  }
+  .assign.open .assign-toggle{ transform:rotate(45deg); border-color:var(--accent); color:var(--accent); }
+  .assign-body{
+    max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .assign.open .assign-body{ max-height:400px; }
+  .assign-body-inner{ padding:0 0 34px 94px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .assign-field .label{ font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:6px; }
+  .assign-field .val{ font-size:14px; color:var(--ink-soft); line-height:1.7; }
+  .assign-links{ display:flex; gap:18px; margin-top:14px; }
+  .assign-links a{ font-family:var(--mono); font-size:11.5px; border-bottom:1px solid var(--line-strong); padding-bottom:2px; }
+  .assign-links a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ================= SKILLS ================= */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .skill-col{ background:var(--bg); padding:38px 32px; }
+  .skill-col-title{ font-family:var(--serif); font-size:20px; margin-bottom:24px; }
+  .skill-list{ display:flex; flex-direction:column; gap:13px; }
+  .skill-list li{ font-size:14px; color:var(--ink-soft); display:flex; align-items:center; gap:10px; }
+  .skill-list li::before{ content:''; width:4px; height:4px; background:var(--accent); border-radius:50%; flex-shrink:0; }
+
+  /* ================= TIMELINE ================= */
+  .timeline{ display:flex; flex-direction:column; }
+  .tl-item{ display:grid; grid-template-columns:140px 1fr; gap:30px; padding:30px 0; border-top:1px solid var(--line); align-items:baseline; }
+  .tl-item:last-child{ border-bottom:1px solid var(--line); }
+  .tl-tag{ font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--accent); }
+  .tl-title{ font-family:var(--serif); font-size:22px; margin-bottom:6px; }
+  .tl-desc{ color:var(--muted); font-size:14px; }
+
+  /* ================= BUILDING ================= */
+  .building-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .build-card{ border:1px solid var(--line); padding:28px; transition:border-color .3s ease; }
+  .build-card:hover{ border-color:var(--accent); }
+  .build-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+  .build-status{ font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+  .build-name{ font-family:var(--serif); font-size:19px; margin-bottom:8px; }
+  .build-desc{ font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:18px; }
+  .build-tech{ font-family:var(--mono); font-size:10.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+
+  /* ================= CONTACT ================= */
+  .contact{ text-align:left; }
+  .contact-title{ font-family:var(--serif); font-weight:400; font-size:clamp(38px,6vw,74px); letter-spacing:-.01em; max-width:16ch; margin-bottom:26px; }
+  .contact-title .it{ font-style:italic; color:var(--accent); }
+  .contact-sub{ font-size:17px; color:var(--ink-soft); max-width:52ch; line-height:1.8; margin-bottom:44px; }
+  .contact-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* ================= FOOTER ================= */
+  .footer{ border-top:1px solid var(--line); padding:50px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-brand{ font-family:var(--serif); font-size:18px; }
+  .footer-tag{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:6px; }
+  .footer-links{ display:flex; gap:22px; }
+  .footer-links a{ font-family:var(--mono); font-size:11.5px; color:var(--muted); transition:color .2s ease; }
+  .footer-links a:hover{ color:var(--accent); }
+  .footer-copy{ font-family:var(--mono); font-size:10.5px; color:var(--muted); }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px){
+    .nav-links, .nav-resume, .nav-theme{ display:none; }
+    .nav-links.desktop-only{ display:none; }
+    .nav-burger{ display:block; }
+    .hero-grid{ grid-template-columns:1fr; gap:50px; }
+    .about-grid{ grid-template-columns:1fr; gap:40px; }
+    .discipline{ grid-template-columns:1fr; gap:16px; }
+    .discipline-num{ padding-top:0; }
+    .project{ grid-template-columns:1fr; gap:32px; }
+    .project.rev .project-visual{ order:1; }
+    .project.rev .project-info{ order:2; }
+    .lab-grid{ grid-template-columns:1fr; }
+    .mp-grid{ grid-template-columns:1fr; }
+    .more-projects-head{ flex-direction:column; align-items:flex-start; gap:10px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .tl-item{ grid-template-columns:1fr; gap:8px; }
+    .building-grid{ grid-template-columns:1fr; }
+    .assign-body-inner{ grid-template-columns:1fr; padding-left:0; }
+    .assign-head{ grid-template-columns:50px 1fr auto; }
+    .sec-head{ flex-direction:column; align-items:flex-start; gap:16px; }
+    .sec-note{ text-align:left; }
+    .sec{ padding:90px 0; }
+    .lab{ margin:0 calc(var(--edge) * -1); padding:90px var(--edge); }
+    .footer{ flex-direction:column; align-items:flex-start; }
+  }
+  @media (min-width: 901px){
+    .nav-burger, .mobile-panel{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-name">Uzma Ahmed</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" data-sec="about">About</a>
+    <a href="#work" data-sec="work">Work</a>
+    <a href="#ai-lab" data-sec="ai-lab">AI Lab</a>
+    <a href="#assignments" data-sec="assignments">Assignments</a>
+    <a href="#skills" data-sec="skills">Skills</a>
+    <a href="#contact" data-sec="contact">Contact</a>
+    <a href="/resume/Uzma-Ahmed-Resume.pdf" download="Uzma-Ahmed-Resume.pdf" class="nav-resume">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+      Resume
+    </a>
+  </div>
+  <button class="nav-theme" id="themeToggle" aria-label="Toggle dark mode">
+    <svg id="themeIcon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#ai-lab">AI Lab</a>
+  <a href="#assignments">Assignments</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <a href="/resume/Uzma-Ahmed-Resume.pdf" download="Uzma-Ahmed-Resume.pdf" class="nav-resume" style="font-size:14px;">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+    Resume
+  </a>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div class="reveal is-in">
+      <div class="status-line">
+        <span class="status-dot"></span>
+        <span class="status-text">CURRENTLY BUILDING — AGENTIC AI SYSTEMS</span>
+      </div>
+      <h1 class="headline">Three disciplines,<br>one <span class="it">workflow.</span></h1>
+      <p class="hero-sub">I'm Uzma Ahmed, a Full-Stack Web Developer and AI-focused developer building web products, agentic systems, and intelligent automation workflows.</p>
+      <p class="hero-sub2">I build software that doesn't just work — it can understand context, reason through tasks, and automate meaningful work.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+      </div>
+    </div>
+    <div class="reveal is-in" style="transition-delay:.1s;">
+      <div class="flow">
+        <div class="flow-node"><span class="idx">01</span> WEB APP</div>
+        <div class="flow-rule"></div>
+        <div class="flow-node active"><span class="idx">02</span> AI AGENT</div>
+        <div class="flow-rule"></div>
+        <div class="flow-node"><span class="idx">03</span> TOOLS</div>
+        <div class="flow-rule"></div>
+        <div class="flow-node"><span class="idx">04</span> AUTOMATION</div>
+        <div class="flow-caption">SYSTEM VIEW — an interface becomes an agent, an agent reaches for tools, tools resolve into automation.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec wrap" id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="eyebrow" style="margin-bottom:22px;">— <em>01</em> About</p>
+      <div class="about-portrait">
+        <img src="assets/uzma-ahmed.jpg" alt="Portrait of Uzma Ahmed" loading="lazy">
+        <div class="about-portrait-cap"><span>Uzma Ahmed</span><span class="dot"></span></div>
+      </div>
+      <p class="about-statement">Building software,<br>then making it <span class="it">think.</span></p>
+    </div>
+    <div class="reveal about-body" style="transition-delay:.08s;">
+      <p>I started where most full-stack developers start: building interfaces, wiring up APIs, shipping products end to end. Somewhere in that process, the more interesting question stopped being "does this work" and became "does this understand what it's doing."</p>
+      <p>That question is what pulled me toward agentic AI — systems that hold context, reason across multiple steps, call tools, and complete work rather than just responding to it. I'm early in this path, and I'm deliberate about how I'm building it: through real projects, practical implementation, and continuous experimentation rather than theory alone.</p>
+      <p>Each thing I ship is a small proof that a traditional application can be extended into something closer to a collaborator — and each experiment teaches me something the last one couldn't.</p>
+      <div class="meta-list">
+        <div class="meta-item">BASED IN — <span>Pakistan</span></div>
+        <div class="meta-item">FOCUS — <span>Full-Stack + AI</span></div>
+        <div class="meta-item">CURRENTLY LEARNING — <span>Agent Engineering</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THREE DISCIPLINES ================= -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>02</em> Capabilities</p>
+      <h2 class="sec-title">Three disciplines.<br>One <span class="it">direction.</span></h2>
+    </div>
+    <p class="sec-note">Not three separate services — one continuous line from interface, to reasoning, to autonomous execution.</p>
+  </div>
+
+  <div class="disciplines">
+    <div class="discipline reveal">
+      <div class="discipline-num">01</div>
+      <div>
+        <h3 class="discipline-title">Full-Stack Development</h3>
+        <p class="discipline-desc">End-to-end web applications — responsive interfaces, REST APIs, backend systems, databases, and deployment-ready products, built for real use rather than demos.</p>
+      </div>
+      <div class="discipline-tech">
+        <span class="tech-tag">React</span><span class="tech-tag">Next.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">REST APIs</span><span class="tech-tag">Databases</span>
+      </div>
+    </div>
+    <div class="discipline reveal">
+      <div class="discipline-num">02</div>
+      <div>
+        <h3 class="discipline-title">Agentic AI</h3>
+        <p class="discipline-desc">AI agents that understand context, reason through problems, use tools, maintain state across steps, and complete multi-step tasks with minimal supervision.</p>
+      </div>
+      <div class="discipline-tech">
+        <span class="tech-tag">LLM APIs</span><span class="tech-tag">Agent Loops</span><span class="tech-tag">Tool Use</span><span class="tech-tag">Memory</span><span class="tech-tag">Orchestration</span>
+      </div>
+    </div>
+    <div class="discipline reveal">
+      <div class="discipline-num">03</div>
+      <div>
+        <h3 class="discipline-title">AI Automation</h3>
+        <p class="discipline-desc">Connecting applications, APIs, data, and agents into intelligent workflows that reduce repetitive manual work and let systems act on their own.</p>
+      </div>
+      <div class="discipline-tech">
+        <span class="tech-tag">Workflow Automation</span><span class="tech-tag">Tool Integration</span><span class="tech-tag">APIs</span><span class="tech-tag">AI Pipelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELECTED WORK ================= -->
+<section class="sec wrap" id="work">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>03</em> Selected Work</p>
+      <h2 class="sec-title">Things I've <span class="it">built.</span></h2>
+    </div>
+    <p class="sec-note">A mix of full-stack products and the agentic systems layered on top of them.</p>
+  </div>
+
+  <div class="projects">
+    <article class="project reveal">
+      <div class="project-visual">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+        <div class="mock-body">
+          <div class="mock-row w40"></div>
+          <div class="mock-row w80"></div>
+          <div class="mock-grid2"><div></div><div></div></div>
+          <div class="mock-block"><span class="pill">MONACO EDITOR + PROGRESS</span></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Full-Stack Platform</p>
+        <h3 class="project-name">LearnFlow AI — Python Tutor</h3>
+        <div class="project-field"><div class="label">Problem</div><div class="val">Learners needed hands-on, guided Python practice with real feedback — not just static video lessons.</div></div>
+        <div class="project-field"><div class="label">What I built</div><div class="val">A production-grade AI tutoring platform — a Next.js dashboard with a Monaco code editor, exercise runner, and progress charts, backed by a FastAPI + Dapr backend running on PostgreSQL, Redis, and Kafka, deployed with 10 Kubernetes automation skills.</div></div>
+        <div class="project-tech">
+          <span class="tech-tag">Next.js</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Kubernetes</span><span class="tech-tag">Dapr</span><span class="tech-tag">TypeScript</span>
+        </div>
+        <div class="project-links">
+          <a href="https://giaic-hackathon-03.vercel.app/" target="_blank" rel="noopener">View Project →</a>
+          <a href="https://github.com/uzmahmed26/GIAIC_Hackathon_03" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project rev reveal">
+      <div class="project-visual">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+        <div class="mock-body">
+          <div class="mock-row w60"></div>
+          <div class="mock-block"><span class="pill">5-AGENT PIPELINE → ALERT</span></div>
+          <div class="mock-row w40"></div>
+          <div class="mock-row w80"></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Agentic AI System</p>
+        <h3 class="project-name">HoshiarAI — Financial Guardian</h3>
+        <div class="project-field"><div class="label">Problem</div><div class="val">Everyday users in Pakistan have no way to catch financial scams or market risks in real time before damage is done.</div></div>
+        <div class="project-field"><div class="label">What I built</div><div class="val">An autonomous financial intelligence system — a 5-agent orchestration pipeline (Google Gemini) that ingests multi-source data, detects scams, analyzes market impact, and recommends actions with full audit trails, streamed live as a PWA.</div></div>
+        <div class="project-tech">
+          <span class="tech-tag">Gemini 2.0</span><span class="tech-tag">5-Agent Pipeline</span><span class="tech-tag">SSE Streaming</span><span class="tech-tag">PWA</span>
+        </div>
+        <div class="project-links">
+          <a href="https://ai-financial-guardian-two.vercel.app/" target="_blank" rel="noopener">View Project →</a>
+          <a href="https://github.com/uzmahmed26/Hoshiyar_Ai" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-visual">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+        <div class="mock-body">
+          <div class="mock-row w80"></div>
+          <div class="mock-grid2"><div></div><div></div></div>
+          <div class="mock-row w40"></div>
+          <div class="mock-block"><span class="pill">GPT-4o → AUTO-RESOLVE</span></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">AI Automation</p>
+        <h3 class="project-name">TechCorp Customer Success AI</h3>
+        <div class="project-field"><div class="label">Problem</div><div class="val">Support teams were buried answering the same repetitive questions across multiple channels with no unified, intelligent first line of response.</div></div>
+        <div class="project-field"><div class="label">What I built</div><div class="val">A 24/7 multi-channel AI support agent (Web Form, Gmail, WhatsApp) powered by GPT-4o reasoning — handling sentiment analysis and knowledge retrieval at an 81% auto-resolve rate, escalating only what genuinely needs a human.</div></div>
+        <div class="project-tech">
+          <span class="tech-tag">GPT-4o</span><span class="tech-tag">FastAPI</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span><span class="tech-tag">Kafka</span>
+        </div>
+        <div class="project-links">
+          <a href="https://web-form-olive.vercel.app/" target="_blank" rel="noopener">View Project →</a>
+          <a href="https://github.com/uzmahmed26/Hackathon-05" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-visual">
+        <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+        <div class="mock-body">
+          <div class="mock-row w80"></div>
+          <div class="mock-grid2"><div></div><div></div></div>
+          <div class="mock-block"><span class="pill">DIGITAL FTE</span></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <p class="project-category">Agentic AI System</p>
+        <h3 class="project-name">Personal AI Employee Hackathon 0</h3>
+        <div class="project-field"><div class="label">Problem</div><div class="val">Automate knowledge management and workflow orchestration for multi-domain projects requiring autonomous reasoning capabilities.</div></div>
+        <div class="project-field"><div class="label">Solution</div><div class="val">Built an autonomous agent ecosystem using MCP servers, Claude Code API, and Obsidian for knowledge management, achieving Platinum Tier status in 8 weeks.</div></div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">Claude Code</span><span class="tech-tag">MCP Servers</span><span class="tech-tag">Obsidian</span><span class="tech-tag">Python Agent Framework</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/uzmahmed26/Personal_AI_Employee_Hackathon_0" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="more-projects reveal">
+    <div class="more-projects-head">
+      <span class="more-projects-title">More Projects</span>
+      <a href="https://github.com/uzmahmed26?tab=repositories" target="_blank" rel="noopener" class="more-projects-link">See all repositories on GitHub →</a>
+    </div>
+    <div class="mp-grid">
+      <div class="mp-card">
+        <p class="mp-cat">Full-Stack</p>
+        <h4 class="mp-name">Ecommerce Full-Stack Platform</h4>
+        <p class="mp-desc">Complete B2B e-commerce marketplace — product catalog, supplier network, cart, checkout, inquiries, and multi-region sourcing built end-to-end.</p>
+        <div class="mp-tech">React · TypeScript · Vite · TailwindCSS</div>
+        <div class="mp-links">
+          <a href="https://ecommerce-fullstack-design-neon.vercel.app/" target="_blank" rel="noopener">Live →</a>
+          <a href="https://github.com/uzmahmed26/ecommerce-fullstack-design" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="mp-card">
+        <p class="mp-cat">Full-Stack</p>
+        <h4 class="mp-name">Course Companion FTE</h4>
+        <p class="mp-desc">24/7 AI tutor for Agent Development — 3-phase platform from zero-backend chat app to full Next.js web app, with a 10-chapter curriculum and freemium tiers.</p>
+        <div class="mp-tech">Next.js · FastAPI · PostgreSQL · Claude Sonnet</div>
+        <div class="mp-links">
+          <a href="https://giaic-hack-04.vercel.app/" target="_blank" rel="noopener">Live →</a>
+          <a href="https://github.com/uzmahmed26/GIAIC_Hack_04" target="_blank" rel="noopener">GitHub →</a>
+        </div>
+      </div>
+      <div class="mp-card">
+        <p class="mp-cat">Full-Stack</p>
+        <h4 class="mp-name">Physical AI &amp; Robotics Course</h4>
+        <p class="mp-desc">Educational platform teaching embodied AI, humanoid robotics, ROS 2, Gazebo simulations, NVIDIA Isaac, and vision-language-action models.</p>
+        <div class="mp-tech">Next.js · Docusaurus · React</div>
+        <div class="mp-links">
+          <a href="https://speckit-plus-hackathon.vercel.app/" target="_blank" rel="noopener">Live →</a>
+        </div>
+      </div>
+      <div class="mp-card">
+        <p class="mp-cat">Full-Stack</p>
+        <h4 class="mp-name">Marketplace Builder</h4>
+        <p class="mp-desc">Hackathon-built marketplace platform enabling rapid deployment of multi-vendor e-commerce stores with inventory, orders, and supplier management.</p>
+        <div class="mp-tech">React · Node.js · Database · Auth</div>
+        <div class="mp-links">
+          <a href="https://q2-marketplace-builder-hackathon-2025.vercel.app/" target="_blank" rel="noopener">Live →</a>
+        </div>
+      </div>
+      <div class="mp-card">
+        <p class="mp-cat">Agentic AI</p>
+        <h4 class="mp-name">Smart Todo AI Assistant</h4>
+        <p class="mp-desc">AI-powered task management chatbot with GPT-4 reasoning — natural language input, 5-language support, voice commands, and recurring tasks.</p>
+        <div class="mp-tech">React · GPT-4 · Web Speech API · Node.js</div>
+        <div class="mp-links">
+          <a href="https://ai-powered-todo-chatbot-liart.vercel.app/" target="_blank" rel="noopener">Live →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI LAB ================= -->
+<section class="sec lab" id="ai-lab">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow" style="margin-bottom:18px;">— <em>04</em> AI Lab</p>
+        <h2 class="sec-title">AI Lab</h2>
+      </div>
+      <p class="sec-note">Experiments in making software more autonomous.</p>
+    </div>
+
+    <div class="lab-grid reveal">
+      <div class="lab-card">
+        <div class="lab-card-top"><span class="lab-status">Running</span></div>
+        <h3 class="lab-card-name">Context Memory Store</h3>
+        <p class="lab-card-desc">A lightweight memory layer that lets an agent persist and recall relevant context across sessions instead of starting cold each time.</p>
+        <div class="lab-diagram">STATE <span class="a">→</span> WRITE<br>QUERY <span class="a">→</span> RECALL<br>RECALL <span class="a">→</span> RESPONSE</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-top"><span class="lab-status">Experimenting</span></div>
+        <h3 class="lab-card-name">Tool-Calling Reasoning Loop</h3>
+        <p class="lab-card-desc">A ReAct-style loop where the agent plans a step, calls a tool, observes the result, and decides whether to continue or stop.</p>
+        <div class="lab-diagram">PLAN <span class="a">→</span> ACT<br>ACT <span class="a">→</span> OBSERVE<br>OBSERVE <span class="a">→</span> PLAN</div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card-top"><span class="lab-status">Prototyping</span></div>
+        <h3 class="lab-card-name">Multi-Agent Handoff</h3>
+        <p class="lab-card-desc">Two specialized agents — a planner and an executor — passing structured tasks between each other with a shared state graph.</p>
+        <div class="lab-diagram">PLANNER <span class="a">→</span> TASK<br>TASK <span class="a">→</span> EXECUTOR<br>EXECUTOR <span class="a">→</span> RESULT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENT ENGINEERING JOURNEY ================= -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>05</em> In Progress</p>
+      <h2 class="sec-title">Agent Engineering <span class="it">Journey.</span></h2>
+    </div>
+    <p class="sec-note">Learning and implementing agent engineering concepts through practical, buildable projects — in public, as I go.</p>
+  </div>
+
+  <div class="journey-spine">
+    <div class="journey-item reveal">
+      <div class="journey-top">
+        <h3 class="journey-title">Harness Engineering</h3>
+        <span class="journey-stage">CONCEPT<span>→</span>EXPERIMENT<span>→</span>IMPLEMENTATION<span>→</span>RESULT</span>
+      </div>
+      <p class="journey-desc">Designing the scaffolding an agent runs inside — the prompts, guardrails, and structure that shape how it behaves before it ever reasons.</p>
+    </div>
+    <div class="journey-item reveal">
+      <div class="journey-top">
+        <h3 class="journey-title">Loop Engineering</h3>
+        <span class="journey-stage">CONCEPT<span>→</span>EXPERIMENT<span>→</span>IMPLEMENTATION<span>→</span>RESULT</span>
+      </div>
+      <p class="journey-desc">Building the plan–act–observe cycle that lets an agent take more than one step toward a goal, and knowing when to stop.</p>
+    </div>
+    <div class="journey-item reveal">
+      <div class="journey-top">
+        <h3 class="journey-title">Memory Engineering</h3>
+        <span class="journey-stage">CONCEPT<span>→</span>EXPERIMENT<span>→</span>IMPLEMENTATION<span>→</span>RESULT</span>
+      </div>
+      <p class="journey-desc">Giving agents state that persists — short-term working memory and longer-term recall — so context isn't lost between steps or sessions.</p>
+    </div>
+    <div class="journey-item reveal">
+      <div class="journey-top">
+        <h3 class="journey-title">Graph Engineering</h3>
+        <span class="journey-stage">CONCEPT<span>→</span>EXPERIMENT<span>→</span>IMPLEMENTATION<span>→</span>RESULT</span>
+      </div>
+      <p class="journey-desc">Modeling multi-step, branching agent behavior as a graph rather than a straight line, so workflows can loop, split, and recombine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASSIGNMENTS ================= -->
+<section class="sec wrap" id="assignments">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>06</em> Assignments</p>
+      <h2 class="sec-title">Engineering <span class="it">Experiments.</span></h2>
+    </div>
+    <p class="sec-note">Structured exercises from the Agent Engineering path, implemented as working code rather than write-ups.</p>
+  </div>
+
+  <div class="assign-list">
+    <div class="assign reveal" data-assign>
+      <div class="assign-head">
+        <span class="assign-num">01</span>
+        <h3 class="assign-concept">Harness Engineering</h3>
+        <span class="assign-toggle">+</span>
+      </div>
+      <div class="assign-body">
+        <div class="assign-body-inner">
+          <div class="assign-field"><div class="label">Description</div><div class="val">Designed a constrained agent harness with explicit role, scope, and output rules to reduce unpredictable behavior.</div></div>
+          <div class="assign-field"><div class="label">What was implemented</div><div class="val">A system-prompt structure, input validation layer, and output schema enforcement around a single-purpose agent.</div></div>
+          <div class="assign-field"><div class="label">Technologies</div><div class="val">Python, LLM API, JSON Schema</div></div>
+          <div class="assign-links"><a href="#">GitHub →</a><a href="#">Demo →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="assign reveal" data-assign>
+      <div class="assign-head">
+        <span class="assign-num">02</span>
+        <h3 class="assign-concept">Loop Engineering</h3>
+        <span class="assign-toggle">+</span>
+      </div>
+      <div class="assign-body">
+        <div class="assign-body-inner">
+          <div class="assign-field"><div class="label">Description</div><div class="val">Built a plan-act-observe loop so the agent could take multiple steps toward a goal instead of a single response.</div></div>
+          <div class="assign-field"><div class="label">What was implemented</div><div class="val">A ReAct-style control loop with a hard step limit and explicit stop conditions.</div></div>
+          <div class="assign-field"><div class="label">Technologies</div><div class="val">Python, Tool-Calling API</div></div>
+          <div class="assign-links"><a href="#">GitHub →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="assign reveal" data-assign>
+      <div class="assign-head">
+        <span class="assign-num">03</span>
+        <h3 class="assign-concept">Memory Engineering</h3>
+        <span class="assign-toggle">+</span>
+      </div>
+      <div class="assign-body">
+        <div class="assign-body-inner">
+          <div class="assign-field"><div class="label">Description</div><div class="val">Added persistent memory so the agent could recall earlier context across sessions rather than starting fresh.</div></div>
+          <div class="assign-field"><div class="label">What was implemented</div><div class="val">A short-term buffer plus a vector-backed long-term store with retrieval on each turn.</div></div>
+          <div class="assign-field"><div class="label">Technologies</div><div class="val">Python, Vector DB, Embeddings API</div></div>
+          <div class="assign-links"><a href="#">GitHub →</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="assign reveal" data-assign>
+      <div class="assign-head">
+        <span class="assign-num">04</span>
+        <h3 class="assign-concept">Graph Engineering</h3>
+        <span class="assign-toggle">+</span>
+      </div>
+      <div class="assign-body">
+        <div class="assign-body-inner">
+          <div class="assign-field"><div class="label">Description</div><div class="val">Modeled a multi-step workflow as a graph so the agent could branch and recombine paths instead of running linearly.</div></div>
+          <div class="assign-field"><div class="label">What was implemented</div><div class="val">A node-based workflow definition with conditional edges and shared state between nodes.</div></div>
+          <div class="assign-field"><div class="label">Technologies</div><div class="val">Python, State Graph Framework</div></div>
+          <div class="assign-links"><a href="#">GitHub →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="sec wrap" id="skills">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>07</em> Skills</p>
+      <h2 class="sec-title">Tools of the <span class="it">workflow.</span></h2>
+    </div>
+    <p class="sec-note">Grouped by discipline, not alphabetized — shown only where actually used in shipped work.</p>
+  </div>
+
+  <div class="skills-grid reveal">
+    <div class="skill-col">
+      <h3 class="skill-col-title">Full-Stack</h3>
+      <ul class="skill-list">
+        <li>React</li><li>Next.js</li><li>JavaScript / TypeScript</li><li>Node.js</li><li>REST APIs</li><li>Databases</li><li>Git / GitHub</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3 class="skill-col-title">AI</h3>
+      <ul class="skill-list">
+        <li>Python</li><li>LLM APIs</li><li>AI Agents</li><li>Agentic Workflows</li><li>Prompt Engineering</li><li>AI Orchestration</li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3 class="skill-col-title">Automation</h3>
+      <ul class="skill-list">
+        <li>APIs</li><li>Workflow Automation</li><li>Tool Integration</li><li>AI-Powered Workflows</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>08</em> Progression</p>
+      <h2 class="sec-title">Where I'm <span class="it">headed.</span></h2>
+    </div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <span class="tl-tag">NOW</span>
+      <div><div class="tl-title">Full-Stack + Agentic AI Development</div><div class="tl-desc">Building complete products while layering in agentic behavior and automation.</div></div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-tag">BUILDING TOWARD</span>
+      <div><div class="tl-title">Agent Engineering</div><div class="tl-desc">Building practical AI agents and autonomous workflows through hands-on projects.</div></div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-tag">FOUNDATION</span>
+      <div><div class="tl-title">Full-Stack Development</div><div class="tl-desc">Building complete web applications from interface to database.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRENTLY BUILDING ================= -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <div>
+      <p class="eyebrow" style="margin-bottom:18px;">— <em>09</em> Right Now</p>
+      <h2 class="sec-title">Currently <span class="it">building.</span></h2>
+    </div>
+    <p class="sec-note">A live snapshot, not an archive — updated as things move.</p>
+  </div>
+  <div class="building-grid reveal">
+    <div class="build-card">
+      <div class="build-top"><span class="build-status">In Progress</span></div>
+      <h3 class="build-name">Signal v2</h3>
+      <p class="build-desc">Rebuilding the automation orchestration layer to support conditional, multi-branch workflows.</p>
+      <div class="build-tech">Node.js · Webhooks · State Machines</div>
+    </div>
+    <div class="build-card">
+      <div class="build-top"><span class="build-status">Experimenting</span></div>
+      <h3 class="build-name">Multi-Agent Planner</h3>
+      <p class="build-desc">A planner/executor pair that splits complex tasks and hands off subtasks with shared state.</p>
+      <div class="build-tech">Python · LLM API · Graph Framework</div>
+    </div>
+    <div class="build-card">
+      <div class="build-top"><span class="build-status">Building</span></div>
+      <h3 class="build-name">Portfolio v2 Agent Log</h3>
+      <p class="build-desc">A living log of agent-engineering assignments, wired to auto-publish new experiments here.</p>
+      <div class="build-tech">Next.js · Markdown Pipeline</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="sec wrap contact" id="contact">
+  <h2 class="contact-title">Have an idea<br>worth <span class="it">building?</span></h2>
+  <p class="contact-sub">I'm always interested in building thoughtful products, experimenting with AI, and solving interesting technical problems.</p>
+  <div class="contact-actions">
+    <a href="mailto:uzmahmed26@yahoo.com" class="btn btn-primary">Email Me →</a>
+    <a href="https://github.com/uzmahmed26" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/uzma-ahmed-3557402ba/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="tel:+923322236597" class="btn btn-ghost">+92 332 2236597</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="wrap footer">
+  <div>
+    <div class="footer-brand">Uzma Ahmed</div>
+    <div class="footer-tag">Full-Stack Developer · Agentic AI · Automation</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/uzmahmed26" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/uzma-ahmed-3557402ba/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:uzmahmed26@yahoo.com">Email</a>
+    <a href="tel:+923322236597">+92 332 2236597</a>
+  </div>
+  <div class="footer-copy">© 2026 Uzma Ahmed</div>
+</footer>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const saved = null; // no localStorage per artifact constraints; session-only via JS var
+  let currentTheme = 'light';
+  themeToggle.addEventListener('click', () => {
+    currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+    if(currentTheme === 'dark'){ root.setAttribute('data-theme','dark'); }
+    else{ root.removeAttribute('data-theme'); }
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    panel.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  }));
+
+  // Nav scroll state + active link
+  const nav = document.getElementById('nav');
+  const navLinks = document.querySelectorAll('.nav-links a[data-sec]');
+  const sections = [...navLinks].map(l => document.getElementById(l.dataset.sec)).filter(Boolean);
+
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    let current = null;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 140 && rect.bottom >= 140){ current = sec.id; }
+    });
+    navLinks.forEach(l => l.classList.toggle('active', l.dataset.sec === current));
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Assignments accordion
+  document.querySelectorAll('[data-assign]').forEach(item => {
+    item.querySelector('.assign-head').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('[data-assign].open').forEach(o => { if(o !== item) o.classList.remove('open'); });
+      item.classList.toggle('open', !isOpen);
+    });
+  });
+</script>
+
+</body>
+</html>
